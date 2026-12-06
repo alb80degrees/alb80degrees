@@ -23,8 +23,6 @@
 
 # `alb80degrees`
 
-*summer starts to leave autumn falls on me*
-
 **Web Interfaces · Applied AI · Developer Tooling**
 
 [Portfolio](https://github.com/alb80degrees/portfolio) · [Repositories](https://github.com/alb80degrees?tab=repositories) · [Focus](#active-focus) · [Projects](#featured-projects)
@@ -52,18 +50,5 @@
 | **Procedural Graphics** | Offscreen `<canvas>` to Unicode half-block (`█` `▀` `▄`) stage | [`block-stage.js`](./block-stage.js) | `Maintaining` |
 
 ---
-
-### Featured Projects
-
-- **[`hedi`](https://github.com/alb80degrees/hedi)** — Streamlined JavaScript application and interface workspace under active development. `JavaScript`
-- **[`ergoguard_ai`](https://github.com/alb80degrees/ergoguard_ai)** — AI-assisted ergonomics and real-time posture awareness tooling. `AI` `Ergonomics`
-- **[`portfolio`](https://github.com/alb80degrees/portfolio)** — Personal portfolio showcasing web architecture, visual studies, and frontend craft. `JavaScript` `Web`
-- **[`alb80degrees`](./block-stage.js)** — Swiss/Braun solid-block profile repository and procedural `120×72` half-block renderer with `prefers-reduced-motion` and `visibilitychange` guardrails. `Canvas` `Unicode`
-
----
-
-<div align="center">
-
-`UTC+8` · [@alb80degrees](https://github.com/alb80degrees) · [Block Stage Preview](./index.html)
 
 </div>
