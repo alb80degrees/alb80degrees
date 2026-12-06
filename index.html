@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>alb80degrees · Swiss / Braun Block Stage</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #ebe9e2;
+      --ink: #161615;
+      --muted: #666560;
+      --rule: #d5d2c8;
+      --accent: #d9531e;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+    }
+
+    .header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stage-frame {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 20px 12px;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      contain: layout style;
+    }
+
+    .stage-pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      /* Scales cleanly from 390px mobile to desktop without horizontal overflow */
+      font-size: clamp(3.4px, 1.18vw, 9.5px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      white-space: pre;
+      color: var(--ink);
+      user-select: none;
+      /* Reserve 36 lines of height to prevent CLS */
+      min-height: calc(36 * 1.05em);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      appearance: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1 class="title"><span class="dot" aria-hidden="true"></span>alb80degrees · Block Stage 120×72</h1>
+      <span class="meta">█ ▀ ▄</span>
+    </header>
+
+    <section class="stage-frame" aria-label="Procedural block-art stage">
+      <pre id="stage" class="stage-pre"></pre>
+    </section>
+
+    <footer class="controls">
+      <span id="status" class="meta">Initializing…</span>
+      <button id="toggle" class="btn" type="button">Pause</button>
+    </footer>
+  </main>
+
+  <script src="./block-stage.js"></script>
+  <script>
+    (function () {
+      var stageEl = document.getElementById('stage');
+      var statusEl = document.getElementById('status');
+      var toggleBtn = document.getElementById('toggle');
+
+      var stage = window.BlockStage.create(stageEl, {
+        cols: 120,
+        rows: 72,
+        onStateChange: function (state) {
+          if (state.reducedMotion) {
+            statusEl.textContent = 'Static · prefers-reduced-motion';
+            toggleBtn.disabled = true;
+            toggleBtn.textContent = 'Reduced Motion';
+          } else if (state.hidden) {
+            statusEl.textContent = 'Paused · tab hidden';
+            toggleBtn.disabled = false;
+            toggleBtn.textContent = 'Resume';
+          } else if (state.running) {
+            statusEl.textContent = 'Active · 24fps';
+            toggleBtn.disabled = false;
+            toggleBtn.textContent = 'Pause';
+          } else {
+            statusEl.textContent = 'Paused';
+            toggleBtn.disabled = false;
+            toggleBtn.textContent = 'Resume';
+          }
+        }
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        stage.toggle();
+      });
+    })();
+  </script>
+</body>
+</html>
